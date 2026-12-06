@@ -1,110 +1,254 @@
-idlen=1906 jwtlen=1049
-payload={"iss":"https://dex.3209e979-k8s.cloud.together.ai","sub":"CkZyZXBvOk1heWJleWVzMTExQDIyNTU1Mzg2NS9hcnRleC1pMTQ2NDdAMTQ4MDc4Mjk1NTpyZWY6cmVmcy9oZWFkcy9tYWluEg5naXRodWItYWN0aW9ucw","aud":"kubernetes","exp":1796608718,"iat":1796522318,"at_hash":"HQ9SXHx_fwVLI4DTWeoN9Q","email":"Maybeyes111","email_verified":true,"groups":["Maybeyes111/artex-i14647"],"name":"Maybeyes111","preferred_username":"repo:Maybeyes111@225553865/artex-i14647@1480782955:ref:refs/heads/main"}
-== 208.185.136.145 namespaces
+== 208.185.136.145 default pods
 {
   "kind": "Status",
   "apiVersion": "v1",
   "metadata": {},
   "status": "Failure",
-  "message": "namespaces is forbidden: User \"Maybeyes111\" cannot list resource \"namespaces\" in API group \"\" at the cluster scope",
+  "message": "pods is forbidden: User \"Maybeyes111\" cannot list resource \"pods\" in API group \"\" in the namespace \"default\"",
   "reason": "Forbidden",
   "details": {
-    "kind": "namespaces"
+    "kind": "pods"
   },
   "code": 403
 }
-== 208.185.136.145 nodes
+== 208.185.136.145 default ssrr
+{
+  "kind": "SelfSubjectRulesReview",
+  "apiVersion": "authorization.k8s.io/v1",
+  "metadata": {},
+  "spec": {},
+  "status": {
+    "resourceRules": [
+      {
+        "verbs": [
+          "create"
+        ],
+        "apiGroups": [
+          "authorization.k8s.io"
+        ],
+        "resources": [
+          "selfsubjectaccessreviews",
+          "selfsubjectrulesreviews"
+        ]
+      },
+      {
+  
+== 208.185.136.145 kube-system pods
 {
   "kind": "Status",
   "apiVersion": "v1",
   "metadata": {},
   "status": "Failure",
-  "message": "nodes is forbidden: User \"Maybeyes111\" cannot list resource \"nodes\" in API group \"\" at the cluster scope",
+  "message": "pods is forbidden: User \"Maybeyes111\" cannot list resource \"pods\" in API group \"\" in the namespace \"kube-system\"",
   "reason": "Forbidden",
   "details": {
-    "kind": "nodes"
+    "kind": "pods"
+  },
+  "code": 403
+
+== 208.185.136.145 kube-system ssrr
+{
+  "kind": "SelfSubjectRulesReview",
+  "apiVersion": "authorization.k8s.io/v1",
+  "metadata": {},
+  "spec": {},
+  "status": {
+    "resourceRules": [
+      {
+        "verbs": [
+          "create"
+        ],
+        "apiGroups": [
+          "authorization.k8s.io"
+        ],
+        "resources": [
+          "selfsubjectaccessreviews",
+          "selfsubjectrulesreviews"
+        ]
+      },
+      {
+  
+== 208.185.136.145 kube-public pods
+{
+  "kind": "Status",
+  "apiVersion": "v1",
+  "metadata": {},
+  "status": "Failure",
+  "message": "pods is forbidden: User \"Maybeyes111\" cannot list resource \"pods\" in API group \"\" in the namespace \"kube-public\"",
+  "reason": "Forbidden",
+  "details": {
+    "kind": "pods"
+  },
+  "code": 403
+
+== 208.185.136.145 kube-public ssrr
+{
+  "kind": "SelfSubjectRulesReview",
+  "apiVersion": "authorization.k8s.io/v1",
+  "metadata": {},
+  "spec": {},
+  "status": {
+    "resourceRules": [
+      {
+        "verbs": [
+          "create"
+        ],
+        "apiGroups": [
+          "authorization.k8s.io"
+        ],
+        "resources": [
+          "selfsubjectaccessreviews",
+          "selfsubjectrulesreviews"
+        ]
+      },
+      {
+  
+== 208.185.136.145 model-hub pods
+{
+  "kind": "Status",
+  "apiVersion": "v1",
+  "metadata": {},
+  "status": "Failure",
+  "message": "pods is forbidden: User \"Maybeyes111\" cannot list resource \"pods\" in API group \"\" in the namespace \"model-hub\"",
+  "reason": "Forbidden",
+  "details": {
+    "kind": "pods"
   },
   "code": 403
 }
-== 208.185.136.145 ssrr
+== 208.185.136.145 model-hub ssrr
+{
+  "kind": "SelfSubjectRulesReview",
+  "apiVersion": "authorization.k8s.io/v1",
+  "metadata": {},
+  "spec": {},
+  "status": {
+    "resourceRules": [
+      {
+        "verbs": [
+          "create"
+        ],
+        "apiGroups": [
+          "authorization.k8s.io"
+        ],
+        "resources": [
+          "selfsubjectaccessreviews",
+          "selfsubjectrulesreviews"
+        ]
+      },
+      {
+  
+== 208.185.136.145 gpu-system pods
 {
   "kind": "Status",
   "apiVersion": "v1",
   "metadata": {},
   "status": "Failure",
-  "message": "no namespace on request",
-  "reason": "BadRequest",
-  "code": 400
-}
-== 208.185.136.69 namespaces
-{
-  "kind": "Status",
-  "apiVersion": "v1",
-  "metadata": {},
-  "status": "Failure",
-  "message": "namespaces is forbidden: User \"Maybeyes111\" cannot list resource \"namespaces\" in API group \"\" at the cluster scope",
+  "message": "pods is forbidden: User \"Maybeyes111\" cannot list resource \"pods\" in API group \"\" in the namespace \"gpu-system\"",
   "reason": "Forbidden",
   "details": {
-    "kind": "namespaces"
+    "kind": "pods"
   },
   "code": 403
 }
-== 208.185.136.69 nodes
+== 208.185.136.145 gpu-system ssrr
+{
+  "kind": "SelfSubjectRulesReview",
+  "apiVersion": "authorization.k8s.io/v1",
+  "metadata": {},
+  "spec": {},
+  "status": {
+    "resourceRules": [
+      {
+        "verbs": [
+          "create"
+        ],
+        "apiGroups": [
+          "authorization.k8s.io"
+        ],
+        "resources": [
+          "selfsubjectaccessreviews",
+          "selfsubjectrulesreviews"
+        ]
+      },
+      {
+  
+== 208.185.136.145 gpu-operator pods
 {
   "kind": "Status",
   "apiVersion": "v1",
   "metadata": {},
   "status": "Failure",
-  "message": "nodes is forbidden: User \"Maybeyes111\" cannot list resource \"nodes\" in API group \"\" at the cluster scope",
+  "message": "pods is forbidden: User \"Maybeyes111\" cannot list resource \"pods\" in API group \"\" in the namespace \"gpu-operator\"",
   "reason": "Forbidden",
   "details": {
-    "kind": "nodes"
+    "kind": "pods"
+  },
+  "code": 403
+== 208.185.136.145 gpu-operator ssrr
+{
+  "kind": "SelfSubjectRulesReview",
+  "apiVersion": "authorization.k8s.io/v1",
+  "metadata": {},
+  "spec": {},
+  "status": {
+    "resourceRules": [
+      {
+        "verbs": [
+          "create"
+        ],
+        "apiGroups": [
+          "authorization.k8s.io"
+        ],
+        "resources": [
+          "selfsubjectaccessreviews",
+          "selfsubjectrulesreviews"
+        ]
+      },
+      {
+  
+== 208.185.136.145 together pods
+{
+  "kind": "Status",
+  "apiVersion": "v1",
+  "metadata": {},
+  "status": "Failure",
+  "message": "pods is forbidden: User \"Maybeyes111\" cannot list resource \"pods\" in API group \"\" in the namespace \"together\"",
+  "reason": "Forbidden",
+  "details": {
+    "kind": "pods"
   },
   "code": 403
 }
-== 208.185.136.69 ssrr
+== 208.185.136.145 together ssrr
 {
-  "kind": "Status",
-  "apiVersion": "v1",
+  "kind": "SelfSubjectRulesReview",
+  "apiVersion": "authorization.k8s.io/v1",
   "metadata": {},
-  "status": "Failure",
-  "message": "no namespace on request",
-  "reason": "BadRequest",
-  "code": 400
-}
-== 208.185.136.73 namespaces
+  "spec": {},
+  "status": {
+    "resourceRules": [
+      {
+        "verbs": [
+          "create"
+        ],
+        "apiGroups": [
+          "authorization.k8s.io"
+        ],
+        "resources": [
+          "selfsubjectaccessreviews",
+          "selfsubjectrulesreviews"
+        ]
+      },
+      {
+  
+== version
 {
-  "kind": "Status",
-  "apiVersion": "v1",
-  "metadata": {},
-  "status": "Failure",
-  "message": "namespaces is forbidden: User \"Maybeyes111\" cannot list resource \"namespaces\" in API group \"\" at the cluster scope",
-  "reason": "Forbidden",
-  "details": {
-    "kind": "namespaces"
-  },
-  "code": 403
-}
-== 208.185.136.73 nodes
-{
-  "kind": "Status",
-  "apiVersion": "v1",
-  "metadata": {},
-  "status": "Failure",
-  "message": "nodes is forbidden: User \"Maybeyes111\" cannot list resource \"nodes\" in API group \"\" at the cluster scope",
-  "reason": "Forbidden",
-  "details": {
-    "kind": "nodes"
-  },
-  "code": 403
-}
-== 208.185.136.73 ssrr
-{
-  "kind": "Status",
-  "apiVersion": "v1",
-  "metadata": {},
-  "status": "Failure",
-  "message": "no namespace on request",
-  "reason": "BadRequest",
-  "code": 400
-}
+  "major": "1",
+  "minor": "34",
+  "emulationMajor": "1",
+  "emulationMinor": "34",
+  "minCompatibilityMajor": "1",
+  "minCompatibilityMinor": "33",
+  "gitVersion": "v1.34.13",
+  "gitCommit": "5bafe
