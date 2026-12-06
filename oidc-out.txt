@@ -1,16 +1,8 @@
-actor=Maybeyes111 repo=Maybeyes111/artex-i14647 idlen=1896
-dex={"error":"request_not_supported","error_description":"Invalid subject_token_type."}
+idlen=1896
+== stt=urn:ietf:params:oauth:token-type:id_token
+{"access_token":"eyJhbGciOiJSUzI1NiIsImtpZCI6Ijg5ZWVkYTY5NTBhN2U0ODZmMzU4MjM2MjFhODVlZjAwZWM3YjQ3MDMifQ.eyJpc3MiOiJodHRwczovL2RleC4zMjA5ZTk3OS1rOHMuY2xvdWQudG9nZXRoZXIuYWkiLCJzdWIiOiJDa1p5WlhCdk9rMWhlV0psZVdWek1URXhRREl5TlRVMU16ZzJOUzloY25SbGVDMXBNVFEyTkRkQU1UUTRNRGM0TWprMU5UcHlaV1k2Y21WbWN5OW9aV0ZrY3k5dFlXbHVFZzVuYVhSb2RXSXRZV04wYVc5dWN3IiwiYXVkIjoia3ViZXJuZXRlcyIsImV4cCI6MTc5NjYwODU4NywiaWF0Ijox
+GOT_JWT len=786
 == 208.185.136.145 nodes
-{
-  "kind": "Status",
-  "apiVersion": "v1",
-  "metadata": {},
-  "status": "Failure",
-  "message": "Unauthorized",
-  "reason": "Unauthorized",
-  "code": 401
-}
-== 208.185.136.145 apis
 {
   "kind": "Status",
   "apiVersion": "v1",
@@ -30,16 +22,6 @@ dex={"error":"request_not_supported","error_description":"Invalid subject_token_
   "reason": "Unauthorized",
   "code": 401
 }
-== 208.185.136.69 apis
-{
-  "kind": "Status",
-  "apiVersion": "v1",
-  "metadata": {},
-  "status": "Failure",
-  "message": "Unauthorized",
-  "reason": "Unauthorized",
-  "code": 401
-}
 == 208.185.136.73 nodes
 {
   "kind": "Status",
@@ -50,33 +32,9 @@ dex={"error":"request_not_supported","error_description":"Invalid subject_token_
   "reason": "Unauthorized",
   "code": 401
 }
-== 208.185.136.73 apis
-{
-  "kind": "Status",
-  "apiVersion": "v1",
-  "metadata": {},
-  "status": "Failure",
-  "message": "Unauthorized",
-  "reason": "Unauthorized",
-  "code": 401
-}
-== 208.185.136.131 nodes
-{
-  "kind": "Status",
-  "apiVersion": "v1",
-  "metadata": {},
-  "status": "Failure",
-  "message": "Unauthorized",
-  "reason": "Unauthorized",
-  "code": 401
-}
-== 208.185.136.131 apis
-{
-  "kind": "Status",
-  "apiVersion": "v1",
-  "metadata": {},
-  "status": "Failure",
-  "message": "Unauthorized",
-  "reason": "Unauthorized",
-  "code": 401
-}
+== stt=urn:ietf:params:oauth:token-type:access_token
+{"error":"access_denied"}
+
+== stt=jwt
+{"error":"request_not_supported","error_description":"Invalid subject_token_type."}
+
