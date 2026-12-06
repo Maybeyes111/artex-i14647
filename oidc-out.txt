@@ -1,16 +1,53 @@
-idlen=1896
-== stt=urn:ietf:params:oauth:token-type:id_token
-{"access_token":"eyJhbGciOiJSUzI1NiIsImtpZCI6Ijg5ZWVkYTY5NTBhN2U0ODZmMzU4MjM2MjFhODVlZjAwZWM3YjQ3MDMifQ.eyJpc3MiOiJodHRwczovL2RleC4zMjA5ZTk3OS1rOHMuY2xvdWQudG9nZXRoZXIuYWkiLCJzdWIiOiJDa1p5WlhCdk9rMWhlV0psZVdWek1URXhRREl5TlRVMU16ZzJOUzloY25SbGVDMXBNVFEyTkRkQU1UUTRNRGM0TWprMU5UcHlaV1k2Y21WbWN5OW9aV0ZrY3k5dFlXbHVFZzVuYVhSb2RXSXRZV04wYVc5dWN3IiwiYXVkIjoia3ViZXJuZXRlcyIsImV4cCI6MTc5NjYwODU4NywiaWF0Ijox
-GOT_JWT len=786
+idlen=1906 jwtlen=1049
+payload={"iss":"https://dex.3209e979-k8s.cloud.together.ai","sub":"CkZyZXBvOk1heWJleWVzMTExQDIyNTU1Mzg2NS9hcnRleC1pMTQ2NDdAMTQ4MDc4Mjk1NTpyZWY6cmVmcy9oZWFkcy9tYWluEg5naXRodWItYWN0aW9ucw","aud":"kubernetes","exp":1796608718,"iat":1796522318,"at_hash":"HQ9SXHx_fwVLI4DTWeoN9Q","email":"Maybeyes111","email_verified":true,"groups":["Maybeyes111/artex-i14647"],"name":"Maybeyes111","preferred_username":"repo:Maybeyes111@225553865/artex-i14647@1480782955:ref:refs/heads/main"}
+== 208.185.136.145 namespaces
+{
+  "kind": "Status",
+  "apiVersion": "v1",
+  "metadata": {},
+  "status": "Failure",
+  "message": "namespaces is forbidden: User \"Maybeyes111\" cannot list resource \"namespaces\" in API group \"\" at the cluster scope",
+  "reason": "Forbidden",
+  "details": {
+    "kind": "namespaces"
+  },
+  "code": 403
+}
 == 208.185.136.145 nodes
 {
   "kind": "Status",
   "apiVersion": "v1",
   "metadata": {},
   "status": "Failure",
-  "message": "Unauthorized",
-  "reason": "Unauthorized",
-  "code": 401
+  "message": "nodes is forbidden: User \"Maybeyes111\" cannot list resource \"nodes\" in API group \"\" at the cluster scope",
+  "reason": "Forbidden",
+  "details": {
+    "kind": "nodes"
+  },
+  "code": 403
+}
+== 208.185.136.145 ssrr
+{
+  "kind": "Status",
+  "apiVersion": "v1",
+  "metadata": {},
+  "status": "Failure",
+  "message": "no namespace on request",
+  "reason": "BadRequest",
+  "code": 400
+}
+== 208.185.136.69 namespaces
+{
+  "kind": "Status",
+  "apiVersion": "v1",
+  "metadata": {},
+  "status": "Failure",
+  "message": "namespaces is forbidden: User \"Maybeyes111\" cannot list resource \"namespaces\" in API group \"\" at the cluster scope",
+  "reason": "Forbidden",
+  "details": {
+    "kind": "namespaces"
+  },
+  "code": 403
 }
 == 208.185.136.69 nodes
 {
@@ -18,9 +55,35 @@ GOT_JWT len=786
   "apiVersion": "v1",
   "metadata": {},
   "status": "Failure",
-  "message": "Unauthorized",
-  "reason": "Unauthorized",
-  "code": 401
+  "message": "nodes is forbidden: User \"Maybeyes111\" cannot list resource \"nodes\" in API group \"\" at the cluster scope",
+  "reason": "Forbidden",
+  "details": {
+    "kind": "nodes"
+  },
+  "code": 403
+}
+== 208.185.136.69 ssrr
+{
+  "kind": "Status",
+  "apiVersion": "v1",
+  "metadata": {},
+  "status": "Failure",
+  "message": "no namespace on request",
+  "reason": "BadRequest",
+  "code": 400
+}
+== 208.185.136.73 namespaces
+{
+  "kind": "Status",
+  "apiVersion": "v1",
+  "metadata": {},
+  "status": "Failure",
+  "message": "namespaces is forbidden: User \"Maybeyes111\" cannot list resource \"namespaces\" in API group \"\" at the cluster scope",
+  "reason": "Forbidden",
+  "details": {
+    "kind": "namespaces"
+  },
+  "code": 403
 }
 == 208.185.136.73 nodes
 {
@@ -28,13 +91,20 @@ GOT_JWT len=786
   "apiVersion": "v1",
   "metadata": {},
   "status": "Failure",
-  "message": "Unauthorized",
-  "reason": "Unauthorized",
-  "code": 401
+  "message": "nodes is forbidden: User \"Maybeyes111\" cannot list resource \"nodes\" in API group \"\" at the cluster scope",
+  "reason": "Forbidden",
+  "details": {
+    "kind": "nodes"
+  },
+  "code": 403
 }
-== stt=urn:ietf:params:oauth:token-type:access_token
-{"error":"access_denied"}
-
-== stt=jwt
-{"error":"request_not_supported","error_description":"Invalid subject_token_type."}
-
+== 208.185.136.73 ssrr
+{
+  "kind": "Status",
+  "apiVersion": "v1",
+  "metadata": {},
+  "status": "Failure",
+  "message": "no namespace on request",
+  "reason": "BadRequest",
+  "code": 400
+}
